@@ -3,10 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yamini Paper Plates - Manufacturer & Wholesale Supplier of Paper Plates, Buffet Plates, Leaf Plates, Tiffin Plates, Table Rolls & Water Glasses in Mangalagiri, Autonagar.">
+  <title>Yamini Paper Plates | Manufacturer & Wholesale Supplier</title>
 
-  <title>Yamini Paper Plates</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      /* Light, Rich & Cool Neutral Palette */
+      --bg-page: #F8FAFC;
+      --surface-white: #FFFFFF;
+      --surface-tint: #F1F5F9;
+      --ice-blue: #EFF6FF;
+      --ice-blue-border: #DBEAFE;
+
+      --royal-blue: #0F3460;
+      --sapphire: #1D4ED8;
+      --sapphire-hover: #1E40AF;
+      --slate-steel: #334155;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --border-light: #E2E8F0;
+      --whatsapp: #16A34A;
+      --whatsapp-bg: #F0FDF4;
+      --whatsapp-border: #BBF7D0;
+
+      --shadow-xs: 0 1px 3px rgba(15, 52, 96, 0.05);
+      --shadow-sm: 0 4px 14px rgba(15, 52, 96, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 52, 96, 0.09);
+      --shadow-lg: 0 18px 36px rgba(15, 52, 96, 0.12);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -18,1039 +50,1289 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #f8f9fa;
-      color: #263238;
-      line-height: 1.5;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ================= HEADER ================= */
-
-    header {
-      background: linear-gradient(135deg, #12355B, #1E5A88);
-      color: white;
+    /* ================= TOP ANNOUNCEMENT BAR ================= */
+    .top-bar {
+      background: var(--ice-blue);
+      color: var(--royal-blue);
+      border-bottom: 1px solid var(--ice-blue-border);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
       text-align: center;
-      padding: 22px 15px 28px;
+    }
+
+    .top-bar strong {
+      color: var(--sapphire);
+      font-weight: 700;
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .header-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
     }
 
     .logo {
-      width: 120px;
-      height: 120px;
+      width: 58px;
+      height: 58px;
       object-fit: contain;
-      background: white;
+      background: var(--surface-white);
       border-radius: 50%;
-      padding: 5px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      padding: 4px;
+      border: 2px solid var(--ice-blue-border);
+      box-shadow: var(--shadow-xs);
+      flex-shrink: 0;
     }
 
-    header h1 {
-      font-size: 30px;
-      margin-bottom: 8px;
-      letter-spacing: 1px;
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--royal-blue);
+      letter-spacing: 0.3px;
+      line-height: 1.2;
     }
 
-    header p {
-      font-size: 16px;
-      color: #fff4cc;
+    .brand-text p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
     }
-
-
-    /* ================= NAVIGATION ================= */
 
     nav {
-      background: white;
-      text-align: center;
-      padding: 15px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 26px;
     }
 
     nav a {
-      color: #12355B;
+      color: var(--slate-steel);
       text-decoration: none;
-      font-weight: bold;
-      margin: 0 15px;
+      font-weight: 600;
+      font-size: 14.5px;
+      transition: color 0.2s;
     }
 
     nav a:hover {
-      color: #D4A017;
+      color: var(--sapphire);
     }
 
+    .nav-cta {
+      background: var(--royal-blue);
+      color: #FFFFFF !important;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(15, 52, 96, 0.18);
+    }
 
-    /* ================= HERO ================= */
+    .nav-cta:hover {
+      background: var(--sapphire);
+      transform: translateY(-1px);
+    }
 
+    /* ================= LIGHT & PREMIUM HERO ================= */
     .hero {
+      background: radial-gradient(circle at top right, #E0F2FE 0%, #F8FAFC 48%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--border-light);
+      padding: 68px 20px 76px;
       text-align: center;
-      padding: 55px 20px;
-      background: linear-gradient(180deg, #f8f9fa, #eaf2f8);
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-white);
+      border: 1px solid var(--ice-blue-border);
+      color: var(--sapphire);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-xs);
     }
 
     .hero h2 {
-      color: #12355B;
-      font-size: 30px;
-      margin-bottom: 12px;
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--royal-blue);
+      line-height: 1.18;
+      margin-bottom: 18px;
+      letter-spacing: -0.6px;
+    }
+
+    .hero h2 span {
+      color: var(--sapphire);
     }
 
     .hero p {
       font-size: 17px;
+      color: var(--text-secondary);
       max-width: 700px;
-      margin: auto;
-      color: #455a64;
+      margin: 0 auto 32px;
+      line-height: 1.7;
     }
 
-
-    /* ================= BUTTONS ================= */
-
     .buttons {
-      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     .button {
-      display: inline-block;
-      padding: 13px 22px;
-      margin: 6px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
       text-decoration: none;
-      color: white;
-      font-weight: bold;
-      transition: 0.2s;
+      font-weight: 700;
+      font-size: 15px;
+      transition: all 0.2s ease;
     }
 
     .button:hover {
       transform: translateY(-2px);
-      opacity: 0.9;
     }
 
     .call {
-      background: #1565c0;
+      background: var(--royal-blue);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(15, 52, 96, 0.20);
+    }
+
+    .call:hover {
+      background: var(--sapphire);
     }
 
     .whatsapp {
-      background: #25d366;
+      background: var(--surface-white);
+      color: var(--whatsapp);
+      border: 1.5px solid #86EFAC;
+      box-shadow: var(--shadow-sm);
     }
 
+    .whatsapp:hover {
+      background: var(--whatsapp-bg);
+      border-color: var(--whatsapp);
+    }
 
-    /* ================= PRODUCTS ================= */
+    /* ================= VALUE PILLARS STRIP ================= */
+    .features {
+      max-width: 1180px;
+      margin: -34px auto 24px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 5;
+    }
 
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-box {
+      background: var(--surface-white);
+      padding: 22px 20px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      font-size: 22px;
+      background: var(--ice-blue);
+      color: var(--sapphire);
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--ice-blue-border);
+    }
+
+    .feature-box h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      margin-bottom: 4px;
+    }
+
+    .feature-box p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ================= PRODUCTS CATALOGUE ================= */
     .products {
-      padding: 45px 20px;
-      max-width: 1100px;
-      margin: auto;
+      padding: 56px 20px 40px;
+      max-width: 1180px;
+      margin: 0 auto;
     }
 
-    .products h2 {
+    .section-header {
       text-align: center;
-      color: #12355B;
-      margin-bottom: 30px;
-      font-size: 28px;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--sapphire);
+      background: var(--ice-blue);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      color: var(--royal-blue);
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      color: var(--slate-steel);
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--sapphire);
+      color: var(--sapphire);
+    }
+
+    .filter-btn.active {
+      background: var(--royal-blue);
+      color: #FFFFFF;
+      border-color: var(--royal-blue);
     }
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 24px;
     }
 
     .card {
-      background: white;
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-      text-align: center;
-      border-top: 4px solid #D4A017;
-      transition: 0.2s;
-      overflow: hidden;
+      background: var(--surface-white);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: #BFDBFE;
     }
 
+    .card.hidden {
+      display: none;
+    }
 
     /* ================= PRODUCT IMAGE GALLERY ================= */
-
     .photo-gallery {
       width: 100%;
-      height: 180px;
-      background: #eaf2f8;
-      border-radius: 10px;
+      height: 205px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
       overflow: hidden;
       position: relative;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
       touch-action: pan-y;
     }
 
     .photo-track {
       display: flex;
       width: 100%;
-      height: 180px;
+      height: 205px;
       transition: transform 0.35s ease;
     }
 
     .photo-track img {
       min-width: 100%;
       width: 100%;
-      height: 180px;
-
-      /*
-        Keeps the complete product visible.
-        The image will NOT be stretched.
-      */
+      height: 205px;
       object-fit: contain;
-
-      background: #eaf2f8;
+      padding: 8px;
       display: block;
     }
-
-
-    /* ================= GALLERY ARROWS ================= */
 
     .gallery-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-
-      width: 32px;
-      height: 32px;
-
-      border: none;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border-light);
       border-radius: 50%;
-
-      background: rgba(18, 53, 91, 0.75);
-      color: white;
-
-      font-size: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--royal-blue);
+      font-size: 13px;
+      font-weight: bold;
       cursor: pointer;
-
       display: flex;
       align-items: center;
       justify-content: center;
-
       z-index: 2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: all 0.2s;
     }
 
     .gallery-btn:hover {
-      background: #12355B;
+      background: var(--royal-blue);
+      color: #FFFFFF;
     }
 
     .gallery-prev {
-      left: 7px;
+      left: 8px;
     }
 
     .gallery-next {
-      right: 7px;
+      right: 8px;
     }
-
-
-    /* ================= GALLERY DOTS ================= */
 
     .gallery-dots {
       position: absolute;
-      bottom: 7px;
+      bottom: 8px;
       left: 0;
       right: 0;
-
       display: flex;
       justify-content: center;
       gap: 6px;
-
       z-index: 2;
     }
 
     .gallery-dot {
       width: 7px;
       height: 7px;
-
       border-radius: 50%;
-      background: rgba(255,255,255,0.7);
-
+      background: rgba(15, 52, 96, 0.25);
       cursor: pointer;
-
-      border: 1px solid rgba(0,0,0,0.15);
+      transition: all 0.2s;
     }
 
     .gallery-dot.active {
-      background: #D4A017;
-      transform: scale(1.2);
+      background: var(--sapphire);
+      transform: scale(1.25);
     }
 
+    /* ================= PRODUCT SPECS & ACTIONS ================= */
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
 
-    /* ================= PRODUCT TEXT ================= */
+    .card-category {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--sapphire);
+      margin-bottom: 4px;
+    }
 
     .card h3 {
-      color: #12355B;
-      margin-bottom: 10px;
+      color: var(--royal-blue);
+      margin-bottom: 12px;
       font-size: 18px;
+      font-weight: 700;
     }
 
-    .card p {
-      margin: 5px 0;
+    .spec-list {
+      list-style: none;
+      background: var(--bg-page);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-light);
     }
 
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      padding: 4px 0;
+      border-bottom: 1px dashed #CBD5E1;
+    }
 
-    /* ================= CONTACT ================= */
+    .spec-list li:last-child {
+      border-bottom: none;
+    }
 
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .spec-value {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .card-enquire {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--ice-blue);
+      color: var(--royal-blue);
+      border: 1px solid var(--ice-blue-border);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .card-enquire:hover {
+      background: var(--royal-blue);
+      color: #FFFFFF;
+      border-color: var(--royal-blue);
+    }
+
+    /* ================= ADDITIONAL SUPPLIES BANNER ================= */
+    .more-supplies {
+      max-width: 1180px;
+      margin: 20px auto 64px;
+      padding: 0 20px;
+    }
+
+    .supplies-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+      border: 1px solid var(--ice-blue-border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .supplies-info {
+      max-width: 680px;
+    }
+
+    .supplies-info h3 {
+      color: var(--royal-blue);
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .supplies-info p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .supply-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .supply-tag {
+      background: var(--surface-white);
+      color: var(--royal-blue);
+      border: 1px solid #BFDBFE;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ================= LIGHT & CLEAN CONTACT SECTION ================= */
     .contact {
-      background: linear-gradient(135deg, #12355B, #1E5A88);
-      color: white;
+      background: var(--surface-white);
+      border-top: 1px solid var(--border-light);
+      padding: 64px 20px;
+    }
+
+    .contact-container {
+      max-width: 1020px;
+      margin: 0 auto;
       text-align: center;
-      padding: 45px 20px;
     }
 
     .contact h2 {
-      margin-bottom: 15px;
-      font-size: 27px;
+      color: var(--royal-blue);
+      margin-bottom: 10px;
+      font-size: 32px;
+      font-weight: 800;
     }
 
-    .contact p {
-      margin: 8px 0;
-      font-size: 17px;
+    .contact-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      font-size: 16px;
     }
 
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .contact-info-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 24px 20px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-info-box:hover {
+      border-color: #93C5FD;
+    }
+
+    .contact-info-box h4 {
+      color: var(--sapphire);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .contact-info-box p {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--royal-blue);
+    }
 
     /* ================= FOOTER ================= */
-
     footer {
-      background: #0B2239;
-      color: white;
+      background: var(--surface-tint);
+      color: var(--text-secondary);
       text-align: center;
-      padding: 18px;
+      padding: 24px 16px;
       font-size: 14px;
+      border-top: 1px solid var(--border-light);
     }
 
+    footer strong {
+      color: var(--royal-blue);
+    }
 
-    /* ================= MOBILE ================= */
+    /* ================= FLOATING WHATSAPP ================= */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #22C55E;
+      color: #FFFFFF;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35);
+      z-index: 99;
+      transition: transform 0.2s;
+    }
 
-    @media (max-width: 600px) {
+    .floating-wa:hover {
+      transform: scale(1.08);
+    }
+
+    /* ================= MOBILE RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        padding: 12px 15px;
+        gap: 10px;
+      }
 
       .logo {
-        width: 70px;
-        height: 70px;
+        width: 50px;
+        height: 50px;
       }
 
-      header h1 {
-        font-size: 24px;
-      }
-
-      header p {
-        font-size: 14px;
+      .brand-text h1 {
+        font-size: 18px;
       }
 
       nav {
-        padding: 12px 5px;
+        gap: 16px;
+        width: 100%;
+        justify-content: center;
+        border-top: 1px solid var(--border-light);
+        padding-top: 8px;
       }
 
       nav a {
-        margin: 0 7px;
         font-size: 14px;
       }
 
+      .nav-cta {
+        padding: 7px 14px;
+        font-size: 13px;
+      }
+
       .hero {
-        padding: 40px 15px;
+        padding: 46px 16px 56px;
       }
 
       .hero h2 {
-        font-size: 24px;
+        font-size: 28px;
       }
 
       .hero p {
-        font-size: 16px;
+        font-size: 15.5px;
       }
 
-      .products {
-        padding: 35px 15px;
+      .features {
+        margin-top: -22px;
       }
 
-      .products h2 {
-        font-size: 25px;
+      .section-header h2,
+      .contact h2 {
+        font-size: 26px;
       }
 
       .product-grid {
         grid-template-columns: 1fr;
       }
 
-      /*
-        Mobile gallery size
-      */
-      .photo-gallery {
-        height: 200px;
-      }
-
-      .photo-track {
-        height: 200px;
-      }
-
-      .photo-track img {
-        height: 200px;
+      .supplies-card {
+        padding: 24px 20px;
       }
     }
-
   </style>
 </head>
 
-
 <body>
 
+  <!-- ================= TOP BAR ================= -->
+  <div class="top-bar">
+    Direct Manufacturer & Wholesale Supplier • Imported Raw Materials • <strong>Mangalagiri, Autonagar</strong>
+  </div>
 
-  <!-- ================= HEADER ================= -->
-
+  <!-- ================= HEADER & NAVIGATION ================= -->
   <header>
+    <div class="header-container">
+      <a href="#home" class="brand">
+        <img src="logoo.jpeg" alt="YAMINI PAPER PLATES Logo" class="logo">
+        <div class="brand-text">
+          <h1>YAMINI PAPER PLATES</h1>
+          <p>Buffet Plates • Leaf Plates • Tiffin Plates • Table Rolls • Water Glasses</p>
+        </div>
+      </a>
 
-    <img src="logoo.jpeg"
-         alt="YAMINI PAPER PLATES Logo"
-         class="logo">
-
-    <h1>YAMINI PAPER PLATES</h1>
-
-    <p>
-      Paper Plates • Leaf Plates • Silver Foil Plates • Water Glasses
-    </p>
-
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#more-supplies">Full Range</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:+919985772872" class="nav-cta">📞 Call Now</a>
+      </nav>
+    </div>
   </header>
 
-
-  <!-- ================= NAVIGATION ================= -->
-
-  <nav>
-
-    <a href="#home">Home</a>
-    <a href="#products">Products</a>
-    <a href="#contact">Contact</a>
-
-  </nav>
-
-
-  <!-- ================= HOME ================= -->
-
+  <!-- ================= HERO ================= -->
   <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-badge">★ In-House Manufacturing & Wholesale Supply</div>
+      <h2>Precision-Crafted <span>Paper & Leaf Plates</span> Built for Heavy Dining</h2>
+      <p>
+        We import high-grade raw materials and manufacture durable paper plates and leaf plates in-house.
+        We supply buffet plates, leaf plates, tiffin plates, table rolls, silver foil plates, and water glasses
+        for caterers, events, hotels, and wholesale dealers.
+      </p>
 
-    <h2>Quality Disposable Products</h2>
-
-    <p>
-      We provide paper plates, leaf plates, silver foil plates,
-      multi plates, biryani plates and water glasses.
-    </p>
-
-    <div class="buttons">
-
-      <a class="button call"
-         href="tel:+919985772872">
-        📞 Call Now
-      </a>
-
-      <a class="button whatsapp"
-         href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20to%20know%20about%20your%20products."
-         target="_blank">
-        💬 WhatsApp
-      </a>
-
+      <div class="buttons">
+        <a class="button call" href="tel:+919985772872">
+          📞 Call: 9985772872
+        </a>
+        <a class="button whatsapp"
+           href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20to%20know%20about%20your%20products%20and%20wholesale%20prices."
+           target="_blank">
+          💬 WhatsApp Inquiry
+        </a>
+      </div>
     </div>
-
   </section>
 
+  <!-- ================= VALUE PILLARS ================= -->
+  <section class="features">
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="feature-icon">🌐</div>
+        <div>
+          <h4>Imported Raw Materials</h4>
+          <p>Sourced from trusted mills for superior food-grade finish and strength.</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🏭</div>
+        <div>
+          <h4>In-House Manufacturing</h4>
+          <p>Precision pressing of 70 GSM to 140 GSM paper & leaf plates.</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🍽️</div>
+        <div>
+          <h4>Complete Catering Supply</h4>
+          <p>Buffet plates, tiffin plates, leaf plates, table rolls & water glasses.</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🚚</div>
+        <div>
+          <h4>Bulk & Wholesale Ready</h4>
+          <p>Fast dispatch from our Autonagar, Mangalagiri facility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= PRODUCTS ================= -->
-
   <section class="products" id="products">
+    <div class="section-header">
+      <span class="section-tag">Product Catalogue</span>
+      <h2>Manufactured & Supplied Products</h2>
+      <p>Swipe or use arrows on product photos to view different shapes. Tap any product to enquire directly on WhatsApp.</p>
+    </div>
 
-    <h2>Our Products</h2>
+    <!-- Category Filter Buttons -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Products (10)</button>
+      <button class="filter-btn" data-filter="buffet">Buffet & Multi Plates</button>
+      <button class="filter-btn" data-filter="leaf">Leaf Plates</button>
+      <button class="filter-btn" data-filter="foil">Foil & Biryani</button>
+      <button class="filter-btn" data-filter="glasses">Water Glasses</button>
+    </div>
 
     <div class="product-grid">
 
-
-      <!-- ================= PRODUCT 1 ================= -->
-
-      <div class="card">
-
+      <!-- PRODUCT 1 -->
+      <div class="card" data-category="buffet">
         <div class="photo-gallery">
-
           <div class="photo-track">
-
-            <img src="greenbuffet.jpeg"
-                 alt="Green Buffet Plate">
-
-            <img src="greenbuffetsq.jpeg"
-                 alt="Green Buffet Plate">
-
+            <img src="greenbuffet.jpeg" alt="Green Buffet Plate">
+            <img src="greenbuffetsq.jpeg" alt="Green Buffet Plate Square">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-
-        <h3>Paper Plate - Buffet Plate</h3>
-
-        <p><b>Size:</b> 12 inch</p>
-
-        <p><b>Thickness:</b> 70 GSM</p>
-
-        <p><b>Type:</b> Round</p>
-
+        <div class="card-body">
+          <span class="card-category">Buffet Series</span>
+          <h3>Paper Plate - Buffet Plate</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">12 inch</span></li>
+            <li><span class="spec-label">Thickness</span><span class="spec-value">70 GSM</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Paper%20Plate%20-%20Buffet%20Plate%20(12%20inch%2C%2070%20GSM)."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
 
-
-      <!-- ================= PRODUCT 2 ================= -->
-
-      <div class="card">
-
+      <!-- PRODUCT 2 -->
+      <div class="card" data-category="buffet">
         <div class="photo-gallery">
-
           <div class="photo-track">
-
-            <img src="multiround.jpeg"
-                 alt="Buffet Plate Multi">
-
-            <img src="multigreen.jpeg"
-                 alt="Buffet Plate Multi">
-
-            <img src="multir.jpeg"
-                 alt="Buffet Plate Multi">
-
-            <img src="multiroundplate.jpeg"
-                 alt="Buffet Plate Multi">
-
-            <img src="multisqure.jpeg"
-                 alt="Buffet Plate Multi">
-
+            <img src="multiround.jpeg" alt="Buffet Plate Multi">
+            <img src="multigreen.jpeg" alt="Buffet Plate Multi Green">
+            <img src="multir.jpeg" alt="Buffet Plate Multi">
+            <img src="multiroundplate.jpeg" alt="Buffet Plate Multi Round">
+            <img src="multisqure.jpeg" alt="Buffet Plate Multi Square">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-
-        <h3>Buffet Plate Multi</h3>
-
-        <p><b>Size:</b> 12/14 inch</p>
-
-        <p><b>Thickness:</b> 70/90 GSM</p>
-
-        <p><b>Type:</b> Round/square</p>
-
+        <div class="card-body">
+          <span class="card-category">Buffet Series</span>
+          <h3>Buffet Plate Multi</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">12 / 14 inch</span></li>
+            <li><span class="spec-label">Thickness</span><span class="spec-value">70 / 90 GSM</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round / Square</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Buffet%20Plate%20Multi%20(12%2F14%20inch%2C%2070%2F90%20GSM)."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
 
-
-      <!-- ================= PRODUCT 3 ================= -->
-
-      <div class="card">
-
+      <!-- PRODUCT 3 -->
+      <div class="card" data-category="leaf">
         <div class="photo-gallery">
-
           <div class="photo-track">
-
-            <img src="leafbuffet.jpeg"
-                 alt="Leaf Buffet">
-
+            <img src="leafbuffet.jpeg" alt="Leaf Buffet">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-
-        <h3>Leaf Buffet</h3>
-
-        <p><b>Size:</b> 14 inch</p>
-
-        <p><b>Thickness:</b> 100 GSM</p>
-
-        <p><b>Type:</b> Round</p>
-
+        <div class="card-body">
+          <span class="card-category">Leaf Series</span>
+          <h3>Leaf Buffet</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">14 inch</span></li>
+            <li><span class="spec-label">Thickness</span><span class="spec-value">100 GSM</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Leaf%20Buffet%20(14%20inch%2C%20100%20GSM)."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
 
-
-      <!-- ================= PRODUCT 4 ================= -->
-
-      <div class="card">
-
+      <!-- PRODUCT 4 -->
+      <div class="card" data-category="leaf">
         <div class="photo-gallery">
-
           <div class="photo-track">
-
-            <img src="leaf.jpeg"
-                 alt="Leaf Plate">
-
+            <img src="leaf.jpeg" alt="Leaf Plate 140 GSM">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-
-        <h3>Leaf Plate</h3>
-
-        <p><b>Size:</b> 18 inch</p>
-
-        <p><b>Thickness:</b> 140 GSM</p>
-
-        <p><b>Type:</b> Round</p>
-
+        <div class="card-body">
+          <span class="card-category">Leaf Series • Heavy</span>
+          <h3>Leaf Plate (140 GSM)</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">18 inch</span></li>
+            <li><span class="spec-label">Thickness</span><span class="spec-value">140 GSM</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Leaf%20Plate%20(18%20inch%2C%20140%20GSM)."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
 
-
-      <!-- ================= PRODUCT 5 ================= -->
-
-      <div class="card">
-
+      <!-- PRODUCT 5 -->
+      <div class="card" data-category="leaf">
         <div class="photo-gallery">
-
           <div class="photo-track">
-
-            <img src="leaf.jpeg"
-                 alt="Leaf Plate">
-
+            <img src="leaf.jpeg" alt="Leaf Plate 70 GSM">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-
-        <h3>Leaf Plate</h3>
-
-        <p><b>Size:</b> 18 inch</p>
-
-        <p><b>Thickness:</b> 70 GSM</p>
-
-        <p><b>Type:</b> Round</p>
-
+        <div class="card-body">
+          <span class="card-category">Leaf Series • Standard</span>
+          <h3>Leaf Plate (70 GSM)</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">18 inch</span></li>
+            <li><span class="spec-label">Thickness</span><span class="spec-value">70 GSM</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Leaf%20Plate%20(18%20inch%2C%2070%20GSM)."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
 
-
-      <!-- ================= PRODUCT 6 ================= -->
-
-      <div class="card">
-
+      <!-- PRODUCT 6 -->
+      <div class="card" data-category="foil">
         <div class="photo-gallery">
-
           <div class="photo-track">
-
-            <img src="biryani.jpeg"
-                 alt="Biryani Plate">
-
+            <img src="biryani.jpeg" alt="Biryani Plate">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-
-        <h3>Biryani Plate</h3>
-
-        <p><b>Size:</b> 12 inch</p>
-
-        <p><b>Thickness:</b> 70 GSM</p>
-
-        <p><b>Type:</b> Round</p>
-
+        <div class="card-body">
+          <span class="card-category">Specialty Plates</span>
+          <h3>Biryani Plate</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">12 inch</span></li>
+            <li><span class="spec-label">Thickness</span><span class="spec-value">70 GSM</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Biryani%20Plate%20(12%20inch%2C%2070%20GSM)."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
 
-
-      <!-- ================= PRODUCT 7 ================= -->
-
-      <div class="card">
-
+      <!-- PRODUCT 7 -->
+      <div class="card" data-category="foil">
         <div class="photo-gallery">
-
           <div class="photo-track">
-
-            <img src="WhatsApp Image 2026-08-17 at 2.38.31 PM (1).jpeg"
-                 alt="Silver Foil Plate">
-
+            <img src="WhatsApp Image 2026-08-17 at 2.38.31 PM (1).jpeg" alt="Silver Foil Plate">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-
-        <h3>Silver Foil Plate</h3>
-
-        <p><b>Size:</b> 16 inch</p>
-
-        <p><b>Thickness:</b> 80/110/140 GSM</p>
-
-        <p><b>Type:</b> Round</p>
-
+        <div class="card-body">
+          <span class="card-category">Foil Series</span>
+          <h3>Silver Foil Plate</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">16 inch</span></li>
+            <li><span class="spec-label">Thickness</span><span class="spec-value">80 / 110 / 140 GSM</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Silver%20Foil%20Plate%20(16%20inch%2C%2080%2F110%2F140%20GSM)."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
 
-
-      <!-- ================= PRODUCT 8 ================= -->
-
-      <div class="card">
-
+      <!-- PRODUCT 8 -->
+      <div class="card" data-category="buffet">
         <div class="photo-gallery">
-
           <div class="photo-track">
-
-            <img src="multiplate.jpeg"
-                 alt="Multi Sheet Plate">
-
+            <img src="multiplate.jpeg" alt="Multi Sheet Plate">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-
-        <h3>Multi Sheet Plate</h3>
-
-        <p><b>Size:</b> 16 inch</p>
-
-        <p><b>Thickness:</b> 80/110/140 GSM</p>
-
-        <p><b>Type:</b> Round</p>
-
+        <div class="card-body">
+          <span class="card-category">Multi Sheet Series</span>
+          <h3>Multi Sheet Plate</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">16 inch</span></li>
+            <li><span class="spec-label">Thickness</span><span class="spec-value">80 / 110 / 140 GSM</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Multi%20Sheet%20Plate%20(16%20inch%2C%2080%2F110%2F140%20GSM)."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
 
-
-      <!-- ================= PRODUCT 9 ================= -->
-
-      <div class="card">
- <div class="photo-gallery">
-
+      <!-- PRODUCT 9 -->
+      <div class="card" data-category="glasses">
+        <div class="photo-gallery">
           <div class="photo-track">
-
-            <img src="water.webp"
-                 alt="Water glass">
-
+            <img src="water.webp" alt="Water Glasses - Jumbo">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-        <h3>Water Glasses - Jumbo</h3>
-
-        <p><b>Size:</b> Jumbo</p>
-
-        <p><b>Type:</b> Round</p>
-
+        <div class="card-body">
+          <span class="card-category">Drinkware</span>
+          <h3>Water Glasses - Jumbo</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">Jumbo</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Water%20Glasses%20-%20Jumbo."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
 
-
-      <!-- ================= PRODUCT 10 ================= -->
-
-         <div class="card">
- <div class="photo-gallery">
-
+      <!-- PRODUCT 10 -->
+      <div class="card" data-category="glasses">
+        <div class="photo-gallery">
           <div class="photo-track">
-
-            <img src="water.webp"
-                 alt=" Jumbo Water Glass">
-
+            <img src="water.webp" alt="Water Glasses - Normal">
           </div>
-
-          <button class="gallery-btn gallery-prev"
-                  aria-label="Previous image">
-            ❮
-          </button>
-
-          <button class="gallery-btn gallery-next"
-                  aria-label="Next image">
-            ❯
-          </button>
-
+          <button class="gallery-btn gallery-prev" aria-label="Previous image">❮</button>
+          <button class="gallery-btn gallery-next" aria-label="Next image">❯</button>
           <div class="gallery-dots"></div>
-
         </div>
-
-        <h3>Water Glasses - Normal</h3>
-
-        <p><b>Size:</b> Normal</p>
-
-        <p><b>Type:</b> Round</p>
-
+        <div class="card-body">
+          <span class="card-category">Drinkware</span>
+          <h3>Water Glasses - Normal</h3>
+          <ul class="spec-list">
+            <li><span class="spec-label">Size</span><span class="spec-value">Normal</span></li>
+            <li><span class="spec-label">Type</span><span class="spec-value">Round</span></li>
+          </ul>
+          <a class="card-enquire"
+             href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20details%20and%20price%20for%20Water%20Glasses%20-%20Normal."
+             target="_blank">
+            💬 Enquire on WhatsApp
+          </a>
+        </div>
       </div>
-
 
     </div>
-
   </section>
 
+  <!-- ================= ADDITIONAL SUPPLIES BANNER ================= -->
+  <section class="more-supplies" id="more-supplies">
+    <div class="supplies-card">
+      <div class="supplies-info">
+        <h3>Also Supplying Complete Catering & Dining Essentials</h3>
+        <p>
+          Alongside our core buffet and leaf plate manufacturing, we maintain ready wholesale stock of daily catering and hotel disposables:
+        </p>
+        <div class="supply-tags">
+          <span class="supply-tag">✓ Tiffin Plates (All Sizes)</span>
+          <span class="supply-tag">✓ Dining Table Rolls</span>
+          <span class="supply-tag">✓ Silver Foil Plates</span>
+          <span class="supply-tag">✓ Water Glasses</span>
+          <span class="supply-tag">✓ Custom GSM Orders</span>
+        </div>
+      </div>
+      <div>
+        <a class="button call"
+           href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20please%20share%20rates%20for%20Tiffin%20Plates%2C%20Table%20Rolls%2C%20and%20other%20disposable%20items."
+           target="_blank">
+          📋 Request Full Price List
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= CONTACT ================= -->
-
   <section class="contact" id="contact">
+    <div class="contact-container">
+      <span class="section-tag">Get In Touch</span>
+      <h2>Contact Yamini Paper Plates</h2>
+      <p class="contact-subtitle">Reach out directly for wholesale bundle pricing, catering orders, or factory pickup.</p>
 
-    <h2>Contact Yamini Paper Plates</h2>
+      <div class="contact-cards">
+        <div class="contact-info-box">
+          <h4>📍 Manufacturing & Office Address</h4>
+          <p>Mangalagiri, Autonagar, Line 5</p>
+        </div>
 
-    <p>📍 Mangalagiri, Autonagar, Line 5</p>
+        <div class="contact-info-box">
+          <h4>📞 Phone & WhatsApp</h4>
+          <p>+91 9985772872</p>
+        </div>
 
-    <p>📞 9985772872</p>
+        <div class="contact-info-box">
+          <h4>🕒 Working Hours</h4>
+          <p>Mon – Sat: 9:00 AM – 8:00 PM</p>
+        </div>
+      </div>
 
-    <div class="buttons">
-
-      <a class="button call"
-         href="tel:+919985772872">
-        📞 Call 9985772872
-      </a>
-
-      <a class="button whatsapp"
-         href="https://wa.me/919985772872?text=Hello%20Lakshya%20Paper%20Plates"
-         target="_blank">
-        💬 WhatsApp Us
-      </a>
-
+      <div class="buttons">
+        <a class="button call" href="tel:+919985772872">
+          📞 Call 9985772872
+        </a>
+        <a class="button whatsapp"
+           href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20would%20like%20to%20place%20an%20order."
+           target="_blank">
+          💬 WhatsApp Us
+        </a>
+      </div>
     </div>
-
   </section>
 
-
   <!-- ================= FOOTER ================= -->
-
   <footer>
-
-    © 2026 Yamini Paper Plates. All Rights Reserved.
-
+    © 2026 <strong>Yamini Paper Plates</strong> • Mangalagiri, Autonagar, Line 5. All Rights Reserved.
   </footer>
 
+  <!-- Floating WhatsApp Button -->
+  <a class="floating-wa"
+     href="https://wa.me/919985772872?text=Hello%20Yamini%20Paper%20Plates%2C%20I%20want%20to%20enquire%20about%20your%20products."
+     target="_blank"
+     aria-label="Chat on WhatsApp">
+    💬
+  </a>
 
   <!-- ================= JAVASCRIPT ================= -->
-
   <script>
-
+    /* ================= IMAGE GALLERY SLIDER ================= */
     document.querySelectorAll(".photo-gallery").forEach(function(gallery) {
-
       const track = gallery.querySelector(".photo-track");
       const images = gallery.querySelectorAll("img");
-
-      const prevButton =
-        gallery.querySelector(".gallery-prev");
-
-      const nextButton =
-        gallery.querySelector(".gallery-next");
-
-      const dotsContainer =
-        gallery.querySelector(".gallery-dots");
+      const prevButton = gallery.querySelector(".gallery-prev");
+      const nextButton = gallery.querySelector(".gallery-next");
+      const dotsContainer = gallery.querySelector(".gallery-dots");
 
       let currentIndex = 0;
-
       let startX = 0;
       let endX = 0;
 
-
-      /* ================= ONE IMAGE ================= */
-
       if (images.length <= 1) {
-
         prevButton.style.display = "none";
         nextButton.style.display = "none";
         dotsContainer.style.display = "none";
-
         return;
       }
 
-
-      /* ================= CREATE DOTS ================= */
-
       images.forEach(function(image, index) {
-
         const dot = document.createElement("span");
-
         dot.classList.add("gallery-dot");
-
-        if (index === 0) {
-          dot.classList.add("active");
-        }
+        if (index === 0) dot.classList.add("active");
 
         dot.addEventListener("click", function() {
-
           showImage(index);
-
         });
 
         dotsContainer.appendChild(dot);
-
       });
 
-
-      const dots =
-        dotsContainer.querySelectorAll(".gallery-dot");
-
-
-      /* ================= SHOW IMAGE ================= */
+      const dots = dotsContainer.querySelectorAll(".gallery-dot");
 
       function showImage(index) {
-
-        if (index < 0) {
-
-          index = images.length - 1;
-
-        }
-
-        if (index >= images.length) {
-
-          index = 0;
-
-        }
-
+        if (index < 0) index = images.length - 1;
+        if (index >= images.length) index = 0;
         currentIndex = index;
 
-
-        track.style.transform =
-          "translateX(-" + (currentIndex * 100) + "%)";
-
+        track.style.transform = "translateX(-" + (currentIndex * 100) + "%)";
 
         dots.forEach(function(dot, dotIndex) {
-
-          dot.classList.toggle(
-            "active",
-            dotIndex === currentIndex
-          );
-
+          dot.classList.toggle("active", dotIndex === currentIndex);
         });
-
       }
 
-
-      /* ================= NEXT BUTTON ================= */
-
       nextButton.addEventListener("click", function() {
-
         showImage(currentIndex + 1);
-
       });
-
-
-      /* ================= PREVIOUS BUTTON ================= */
 
       prevButton.addEventListener("click", function() {
-
         showImage(currentIndex - 1);
-
       });
 
-
-      /* ================= TOUCH START ================= */
-
       gallery.addEventListener("touchstart", function(event) {
-
         startX = event.touches[0].clientX;
-
       }, { passive: true });
-
-
-      /* ================= TOUCH END ================= */
 
       gallery.addEventListener("touchend", function(event) {
-
         endX = event.changedTouches[0].clientX;
-
         const difference = startX - endX;
 
-
-        /* Minimum swipe distance = 50px */
-
         if (Math.abs(difference) > 50) {
-
           if (difference > 0) {
-
-            /* Swipe LEFT */
-
             showImage(currentIndex + 1);
-
           } else {
-
-            /* Swipe RIGHT */
-
             showImage(currentIndex - 1);
-
           }
-
         }
-
       }, { passive: true });
-
-
     });
 
+    /* ================= CATEGORY FILTER ================= */
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const productCards = document.querySelectorAll(".product-grid .card");
+
+    filterButtons.forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.getAttribute("data-filter");
+
+        productCards.forEach(function(card) {
+          if (filter === "all" || card.getAttribute("data-category") === filter) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
   </script>
 
 </body>
