@@ -23,6 +23,7 @@
       --royal-blue: #0F3460;
       --sapphire: #1D4ED8;
       --sapphire-hover: #1E40AF;
+      --sky-accent: #0284C7;
       --slate-steel: #334155;
       --text-primary: #0F172A;
       --text-secondary: #475569;
@@ -36,7 +37,7 @@
       --shadow-xs: 0 1px 3px rgba(15, 52, 96, 0.05);
       --shadow-sm: 0 4px 14px rgba(15, 52, 96, 0.06);
       --shadow-md: 0 10px 28px rgba(15, 52, 96, 0.09);
-      --shadow-lg: 0 18px 36px rgba(15, 52, 96, 0.12);
+      --shadow-lg: 0 20px 40px rgba(15, 52, 96, 0.14);
     }
 
     * {
@@ -55,11 +56,69 @@
       color: var(--text-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ================= KEYFRAME ANIMATIONS ================= */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(-18px, 14px) scale(1.05);
+      }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+      }
+    }
+
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ================= TOP ANNOUNCEMENT BAR ================= */
     .top-bar {
-      background: var(--ice-blue);
+      background: linear-gradient(90deg, #EFF6FF 0%, #E0F2FE 50%, #EFF6FF 100%);
       color: var(--royal-blue);
       border-bottom: 1px solid var(--ice-blue-border);
       font-size: 13px;
@@ -75,19 +134,36 @@
 
     /* ================= HEADER & NAVIGATION ================= */
     header {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-light);
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: var(--shadow-xs);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 6px 24px rgba(15, 52, 96, 0.08);
+    }
+
+    /* Reading Progress Line */
+    .scroll-progress {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--royal-blue), var(--sapphire), var(--sky-accent));
+      transition: width 0.1s linear;
     }
 
     .header-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -111,6 +187,12 @@
       border: 2px solid var(--ice-blue-border);
       box-shadow: var(--shadow-xs);
       flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s;
+    }
+
+    .brand:hover .logo {
+      transform: rotate(-4deg) scale(1.06);
+      border-color: var(--sapphire);
     }
 
     .brand-text h1 {
@@ -133,46 +215,97 @@
       gap: 26px;
     }
 
-    nav a {
+    nav a:not(.nav-cta) {
       color: var(--slate-steel);
       text-decoration: none;
       font-weight: 600;
       font-size: 14.5px;
-      transition: color 0.2s;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s;
     }
 
-    nav a:hover {
+    nav a:not(.nav-cta)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--sapphire);
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    nav a:not(.nav-cta):hover {
       color: var(--sapphire);
+    }
+
+    nav a:not(.nav-cta):hover::after {
+      width: 100%;
     }
 
     .nav-cta {
       background: var(--royal-blue);
       color: #FFFFFF !important;
+      text-decoration: none;
       padding: 10px 18px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 14px;
       font-weight: 600;
-      transition: all 0.2s;
-      box-shadow: 0 2px 6px rgba(15, 52, 96, 0.18);
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 10px rgba(15, 52, 96, 0.18);
     }
 
     .nav-cta:hover {
       background: var(--sapphire);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
     }
 
     /* ================= LIGHT & PREMIUM HERO ================= */
     .hero {
-      background: radial-gradient(circle at top right, #E0F2FE 0%, #F8FAFC 48%, #FFFFFF 100%);
+      background: radial-gradient(circle at top right, #E0F2FE 0%, #F8FAFC 52%, #FFFFFF 100%);
       border-bottom: 1px solid var(--border-light);
-      padding: 68px 20px 76px;
+      padding: 72px 20px 84px;
       text-align: center;
       position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle Ambient Floating Orbs */
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::before {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(29, 78, 216, 0.08) 0%, transparent 70%);
+      top: -80px;
+      right: 6%;
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .hero::after {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.07) 0%, transparent 70%);
+      bottom: -60px;
+      left: 8%;
+      animation: floatSlow 11s ease-in-out infinite reverse;
     }
 
     .hero-inner {
       max-width: 840px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     .hero-badge {
@@ -184,31 +317,36 @@
       color: var(--sapphire);
       font-size: 13px;
       font-weight: 700;
-      padding: 6px 16px;
+      padding: 7px 18px;
       border-radius: 50px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       box-shadow: var(--shadow-xs);
+      animation: fadeSlideUp 0.6s ease both;
     }
 
     .hero h2 {
-      font-size: 40px;
+      font-size: 42px;
       font-weight: 800;
       color: var(--royal-blue);
       line-height: 1.18;
       margin-bottom: 18px;
       letter-spacing: -0.6px;
+      animation: fadeSlideUp 0.7s ease 0.1s both;
     }
 
     .hero h2 span {
-      color: var(--sapphire);
+      background: linear-gradient(120deg, var(--sapphire), var(--sky-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       font-size: 17px;
       color: var(--text-secondary);
       max-width: 720px;
-      margin: 0 auto 32px;
+      margin: 0 auto 34px;
       line-height: 1.7;
+      animation: fadeSlideUp 0.7s ease 0.2s both;
     }
 
     .buttons {
@@ -216,6 +354,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 14px;
+      animation: fadeSlideUp 0.7s ease 0.3s both;
     }
 
     .button {
@@ -228,21 +367,41 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 15px;
-      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    /* Button Light Sweep Effect */
+    .button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .button:hover::after {
+      left: 140%;
     }
 
     .button:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
     .call {
       background: var(--royal-blue);
       color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(15, 52, 96, 0.20);
+      box-shadow: 0 6px 18px rgba(15, 52, 96, 0.22);
     }
 
     .call:hover {
       background: var(--sapphire);
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28);
     }
 
     .whatsapp {
@@ -255,12 +414,13 @@
     .whatsapp:hover {
       background: var(--whatsapp-bg);
       border-color: var(--whatsapp);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.16);
     }
 
     /* ================= VALUE PILLARS STRIP ================= */
     .features {
       max-width: 1180px;
-      margin: -34px auto 24px;
+      margin: -38px auto 24px;
       padding: 0 20px;
       position: relative;
       z-index: 5;
@@ -281,6 +441,13 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+      border-color: #93C5FD;
+      box-shadow: var(--shadow-lg);
     }
 
     .feature-icon {
@@ -295,6 +462,12 @@
       justify-content: center;
       flex-shrink: 0;
       border: 1px solid var(--ice-blue-border);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .feature-box:hover .feature-icon {
+      transform: scale(1.08) rotate(3deg);
+      background: #DBEAFE;
     }
 
     .feature-box h4 {
@@ -312,7 +485,7 @@
 
     /* ================= PRODUCTS CATALOGUE ================= */
     .products {
-      padding: 56px 20px 40px;
+      padding: 58px 20px 42px;
       max-width: 1180px;
       margin: 0 auto;
     }
@@ -331,7 +504,8 @@
       letter-spacing: 1px;
       color: var(--sapphire);
       background: var(--ice-blue);
-      padding: 4px 12px;
+      border: 1px solid var(--ice-blue-border);
+      padding: 5px 14px;
       border-radius: 50px;
       margin-bottom: 10px;
     }
@@ -361,12 +535,12 @@
       background: var(--surface-white);
       border: 1px solid var(--border-light);
       color: var(--slate-steel);
-      padding: 9px 18px;
+      padding: 9px 19px;
       border-radius: 50px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
       font-family: inherit;
       box-shadow: var(--shadow-xs);
     }
@@ -374,12 +548,14 @@
     .filter-btn:hover {
       border-color: var(--sapphire);
       color: var(--sapphire);
+      transform: translateY(-2px);
     }
 
     .filter-btn.active {
       background: var(--royal-blue);
       color: #FFFFFF;
       border-color: var(--royal-blue);
+      box-shadow: 0 4px 12px rgba(15, 52, 96, 0.22);
     }
 
     .product-grid {
@@ -396,17 +572,23 @@
       border: 1px solid var(--border-light);
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.32s ease,
+                  border-color 0.32s ease;
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-7px);
       box-shadow: var(--shadow-lg);
-      border-color: #BFDBFE;
+      border-color: #93C5FD;
     }
 
     .card.hidden {
       display: none;
+    }
+
+    .card.filter-animate {
+      animation: cardPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     /* ================= PRODUCT IMAGE GALLERY ================= */
@@ -426,7 +608,7 @@
       display: flex;
       width: 100%;
       height: 205px;
-      transition: transform 0.35s ease;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     .photo-track img {
@@ -436,17 +618,22 @@
       object-fit: contain;
       padding: 8px;
       display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .photo-track img {
+      transform: scale(1.06);
     }
 
     .gallery-btn {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border: 1px solid var(--border-light);
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--royal-blue);
       font-size: 13px;
       font-weight: bold;
@@ -455,13 +642,14 @@
       align-items: center;
       justify-content: center;
       z-index: 2;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-      transition: all 0.2s;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+      transition: all 0.2s ease;
     }
 
     .gallery-btn:hover {
       background: var(--royal-blue);
       color: #FFFFFF;
+      transform: translateY(-50%) scale(1.08);
     }
 
     .gallery-prev {
@@ -489,12 +677,13 @@
       border-radius: 50%;
       background: rgba(15, 52, 96, 0.25);
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.25s ease;
     }
 
     .gallery-dot.active {
       background: var(--sapphire);
-      transform: scale(1.25);
+      width: 18px;
+      border-radius: 6px;
     }
 
     /* ================= PRODUCT SPECS & ACTIONS ================= */
@@ -519,6 +708,11 @@
       margin-bottom: 12px;
       font-size: 18px;
       font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .card:hover h3 {
+      color: var(--sapphire);
     }
 
     .spec-list {
@@ -567,13 +761,14 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
-      transition: all 0.2s;
+      transition: all 0.25s ease;
     }
 
     .card-enquire:hover {
       background: var(--royal-blue);
       color: #FFFFFF;
       border-color: var(--royal-blue);
+      box-shadow: 0 6px 14px rgba(15, 52, 96, 0.18);
     }
 
     /* ================= ADDITIONAL SUPPLIES BANNER ================= */
@@ -587,13 +782,19 @@
       background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
       border: 1px solid var(--ice-blue-border);
       border-radius: 18px;
-      padding: 32px 28px;
+      padding: 34px 30px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .supplies-card:hover {
+      border-color: #93C5FD;
+      box-shadow: var(--shadow-md);
     }
 
     .supplies-info {
@@ -627,13 +828,19 @@
       border-radius: 50px;
       font-size: 13px;
       font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .supply-tag:hover {
+      transform: translateY(-2px);
+      background: var(--ice-blue);
     }
 
     /* ================= LIGHT & CLEAN CONTACT SECTION ================= */
     .contact {
       background: var(--surface-white);
       border-top: 1px solid var(--border-light);
-      padding: 64px 20px;
+      padding: 68px 20px;
     }
 
     .contact-container {
@@ -667,11 +874,13 @@
       border: 1px solid var(--border-light);
       border-radius: 14px;
       padding: 24px 20px;
-      transition: border-color 0.2s;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .contact-info-box:hover {
+      transform: translateY(-4px);
       border-color: #93C5FD;
+      box-shadow: var(--shadow-sm);
     }
 
     .contact-info-box h4 {
@@ -706,25 +915,39 @@
     /* ================= FLOATING WHATSAPP ================= */
     .floating-wa {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 24px;
+      right: 24px;
       background: #22C55E;
       color: #FFFFFF;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 26px;
       text-decoration: none;
-      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35);
       z-index: 99;
-      transition: transform 0.2s;
+      animation: pulseRing 2.5s infinite;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
     }
 
     .floating-wa:hover {
-      transform: scale(1.08);
+      transform: scale(1.12);
+      background: #16A34A;
+    }
+
+    /* ================= ACCESSIBILITY: REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     /* ================= MOBILE RESPONSIVE ================= */
@@ -752,7 +975,7 @@
         padding-top: 8px;
       }
 
-      nav a {
+      nav a:not(.nav-cta) {
         font-size: 14px;
       }
 
@@ -801,7 +1024,7 @@
   </div>
 
   <!-- ================= HEADER & NAVIGATION ================= -->
-  <header>
+  <header id="site-header">
     <div class="header-container">
       <a href="#home" class="brand">
         <img src="logoo.jpeg" alt="YAMINI PAPER PLATES Logo" class="logo">
@@ -819,6 +1042,7 @@
         <a href="tel:+919985772872" class="nav-cta">📞 Call Now</a>
       </nav>
     </div>
+    <div class="scroll-progress" id="scroll-progress"></div>
   </header>
 
   <!-- ================= HERO ================= -->
@@ -847,28 +1071,28 @@
   <!-- ================= VALUE PILLARS ================= -->
   <section class="features">
     <div class="features-grid">
-      <div class="feature-box">
+      <div class="feature-box reveal">
         <div class="feature-icon">🏭</div>
         <div>
           <h4>In-House Manufacturing</h4>
           <p>Sturdy 70 GSM to 140 GSM paper & leaf plates made for reliable strength.</p>
         </div>
       </div>
-      <div class="feature-box">
+      <div class="feature-box reveal">
         <div class="feature-icon">🍽️</div>
         <div>
           <h4>Complete Plate & Roll Range</h4>
           <p>Buffet plates, leaf plates, biryani plates, tiffin plates & table paper rolls.</p>
         </div>
       </div>
-      <div class="feature-box">
+      <div class="feature-box reveal">
         <div class="feature-icon">🥤</div>
         <div>
           <h4>Event & Hotel Ready</h4>
           <p>Jumbo and normal water glasses along with heavy dining disposables.</p>
         </div>
       </div>
-      <div class="feature-box">
+      <div class="feature-box reveal">
         <div class="feature-icon">🚚</div>
         <div>
           <h4>Bulk & Wholesale Supply</h4>
@@ -880,14 +1104,14 @@
 
   <!-- ================= PRODUCTS ================= -->
   <section class="products" id="products">
-    <div class="section-header">
+    <div class="section-header reveal">
       <span class="section-tag">Product Catalogue</span>
       <h2>Manufactured & Supplied Products</h2>
       <p>Swipe or use arrows on product photos to view different shapes. Tap any product to enquire directly on WhatsApp.</p>
     </div>
 
-    <!-- Filter Buttons -->
-    <div class="filter-bar">
+    <!-- Category Filter Buttons -->
+    <div class="filter-bar reveal">
       <button class="filter-btn active" data-filter="all">All Products (10)</button>
       <button class="filter-btn" data-filter="buffet">Buffet & Multi Plates</button>
       <button class="filter-btn" data-filter="leaf">Leaf Plates</button>
@@ -898,7 +1122,7 @@
     <div class="product-grid">
 
       <!-- PRODUCT 1 -->
-      <div class="card" data-category="buffet">
+      <div class="card reveal" data-category="buffet">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="greenbuffet.jpeg" alt="Green Buffet Plate">
@@ -925,7 +1149,7 @@
       </div>
 
       <!-- PRODUCT 2 -->
-      <div class="card" data-category="buffet">
+      <div class="card reveal" data-category="buffet">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="multiround.jpeg" alt="Buffet Plate Multi">
@@ -955,7 +1179,7 @@
       </div>
 
       <!-- PRODUCT 3 -->
-      <div class="card" data-category="leaf">
+      <div class="card reveal" data-category="leaf">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="leafbuffet.jpeg" alt="Leaf Buffet">
@@ -981,7 +1205,7 @@
       </div>
 
       <!-- PRODUCT 4 -->
-      <div class="card" data-category="leaf">
+      <div class="card reveal" data-category="leaf">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="leaf.jpeg" alt="Leaf Plate 140 GSM">
@@ -1007,7 +1231,7 @@
       </div>
 
       <!-- PRODUCT 5 -->
-      <div class="card" data-category="leaf">
+      <div class="card reveal" data-category="leaf">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="leaf.jpeg" alt="Leaf Plate 70 GSM">
@@ -1033,7 +1257,7 @@
       </div>
 
       <!-- PRODUCT 6 -->
-      <div class="card" data-category="foil">
+      <div class="card reveal" data-category="foil">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="biryani.jpeg" alt="Biryani Plate">
@@ -1059,7 +1283,7 @@
       </div>
 
       <!-- PRODUCT 7 -->
-      <div class="card" data-category="foil">
+      <div class="card reveal" data-category="foil">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="WhatsApp Image 2026-08-17 at 2.38.31 PM (1).jpeg" alt="Silver Foil Plate">
@@ -1085,7 +1309,7 @@
       </div>
 
       <!-- PRODUCT 8 -->
-      <div class="card" data-category="buffet">
+      <div class="card reveal" data-category="buffet">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="multiplate.jpeg" alt="Multi Sheet Plate">
@@ -1111,7 +1335,7 @@
       </div>
 
       <!-- PRODUCT 9 -->
-      <div class="card" data-category="glasses">
+      <div class="card reveal" data-category="glasses">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="water.webp" alt="Water Glasses - Jumbo">
@@ -1136,7 +1360,7 @@
       </div>
 
       <!-- PRODUCT 10 -->
-      <div class="card" data-category="glasses">
+      <div class="card reveal" data-category="glasses">
         <div class="photo-gallery">
           <div class="photo-track">
             <img src="water.webp" alt="Water Glasses - Normal">
@@ -1164,7 +1388,7 @@
   </section>
 
   <!-- ================= ADDITIONAL SUPPLIES BANNER ================= -->
-  <section class="more-supplies" id="more-supplies">
+  <section class="more-supplies reveal" id="more-supplies">
     <div class="supplies-card">
       <div class="supplies-info">
         <h3>Also Supplying Tiffin Plates, Table Paper Rolls & More</h3>
@@ -1192,7 +1416,7 @@
 
   <!-- ================= CONTACT ================= -->
   <section class="contact" id="contact">
-    <div class="contact-container">
+    <div class="contact-container reveal">
       <span class="section-tag">Get In Touch</span>
       <h2>Contact Yamini Paper Plates</h2>
       <p class="contact-subtitle">Reach out directly for wholesale bundle pricing, catering orders, or factory pickup.</p>
@@ -1242,6 +1466,54 @@
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
+    /* ================= HEADER SHADOW & PROGRESS BAR ================= */
+    const header = document.getElementById("site-header");
+    const progressBar = document.getElementById("scroll-progress");
+
+    window.addEventListener("scroll", function() {
+      if (window.scrollY > 20) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = scrollPercent + "%";
+    }, { passive: true });
+
+    /* ================= SCROLL REVEAL ANIMATION ================= */
+    const revealElements = document.querySelectorAll(".reveal");
+
+    // Apply subtle stagger to sibling cards in grids
+    document.querySelectorAll(".features-grid .reveal, .product-grid .reveal").forEach(function(el, index) {
+      el.style.transitionDelay = ((index % 4) * 70) + "ms";
+    });
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            // Reset delay after initial reveal so hover effects remain snappy
+            setTimeout(function() {
+              entry.target.style.transitionDelay = "0ms";
+            }, 650);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(function(el) {
+        observer.observe(el);
+      });
+    } else {
+      revealElements.forEach(function(el) {
+        el.classList.add("visible");
+      });
+    }
+
     /* ================= IMAGE GALLERY SLIDER ================= */
     document.querySelectorAll(".photo-gallery").forEach(function(gallery) {
       const track = gallery.querySelector(".photo-track");
@@ -1313,7 +1585,7 @@
       }, { passive: true });
     });
 
-    /* ================= CATEGORY FILTER ================= */
+    /* ================= CATEGORY FILTER WITH ANIMATION ================= */
     const filterButtons = document.querySelectorAll(".filter-btn");
     const productCards = document.querySelectorAll(".product-grid .card");
 
@@ -1323,10 +1595,17 @@
         btn.classList.add("active");
 
         const filter = btn.getAttribute("data-filter");
+        let visibleIndex = 0;
 
         productCards.forEach(function(card) {
+          card.classList.remove("filter-animate");
           if (filter === "all" || card.getAttribute("data-category") === filter) {
             card.classList.remove("hidden");
+            card.classList.add("visible");
+            card.style.animationDelay = (visibleIndex * 55) + "ms";
+            void card.offsetWidth; // trigger reflow for smooth replay
+            card.classList.add("filter-animate");
+            visibleIndex++;
           } else {
             card.classList.add("hidden");
           }
